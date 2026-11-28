@@ -48,10 +48,10 @@ class UiConfigHandler(ZynthianConfigHandler):
 
     @staticmethod
     def current_look(looks):
-        """The seventeen look settings as the UI reads them: the environment, else zynthian-ui's own default
-        (the stock look)."""
+        """Every look setting the presets write (ui_looks.look_keys: the keys of the generated files) as the UI
+        reads them: the environment, else the stock look's value."""
         stock = looks.get('stock', {}).get('values', {})
-        return {k: os.environ.get(k, stock.get(k)) for k in ui_looks.LOOK_KEYS}
+        return {k: os.environ.get(k, stock.get(k)) for k in ui_looks.look_keys(looks)}
 
     @tornado.web.authenticated
     def get(self, errors=None):
